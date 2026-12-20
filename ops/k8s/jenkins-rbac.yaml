@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: shuttle-jenkins}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: shuttle-deployer}
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get","list","watch","create","patch"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get","create","patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: shuttle-deployer}
+subjects:
+  - {kind: ServiceAccount, name: shuttle-jenkins}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: shuttle-deployer}
