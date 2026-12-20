@@ -5,6 +5,7 @@ pipeline {
   parameters {
     string(name: 'REGISTRY', defaultValue: '', description: 'ACR host, for example myregistry.azurecr.io')
     string(name: 'NAMESPACE', defaultValue: 'smartshuttle', description: 'AKS namespace')
+    booleanParam(name: 'DEPLOY_TO_AZURE', defaultValue: false, description: 'Enable cloud publishing and deployment')
   }
   stages {
     stage('Build images') {
@@ -26,7 +27,12 @@ pipeline {
       }
     }
     stage('Publish reviewed main') {
-      when { branch 'main' }
+     when {
+    allOf {
+        branch 'main'
+        expression { return params.DEPLOY_TO_AZURE }
+    }
+}
       steps {
         withCredentials([usernamePassword(credentialsId: 'shuttle-acr', usernameVariable: 'REGISTRY_USER', passwordVariable: 'REGISTRY_PASSWORD')]) {
           sh '''
@@ -42,7 +48,12 @@ pipeline {
       }
     }
     stage('Deploy to Azure AKS') {
-      when { branch 'main' }
+     when {
+    allOf {
+        branch 'main'
+        expression { return params.DEPLOY_TO_AZURE }
+    }
+}
       steps {
         withCredentials([file(credentialsId: 'shuttle-kubeconfig', variable: 'KUBECONFIG')]) {
           sh 'bash ops/deploy.sh'
