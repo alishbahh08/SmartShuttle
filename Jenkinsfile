@@ -23,7 +23,7 @@ pipeline {
     stage('Run automated tests') {
       steps {
         sh 'docker compose --profile test up -d --no-build --wait mongo api web'
-        sh 'docker compose --profile test run --rm --no-build test'
+      sh 'docker compose --profile test run --rm --no-deps test'
       }
     }
     stage('Publish reviewed main') {
