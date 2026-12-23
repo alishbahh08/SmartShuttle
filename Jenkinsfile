@@ -1,11 +1,11 @@
 pipeline {
   agent { label 'shuttle-docker' }
-  triggers { pollSCM('H/5 * * * *') }
+  triggers { pollSCM('* * * * *') }
   options { disableConcurrentBuilds(); timestamps(); timeout(time: 35, unit: 'MINUTES') }
   parameters {
-    string(name: 'REGISTRY', defaultValue: '', description: 'ACR host, for example myregistry.azurecr.io')
+    string(name: 'REGISTRY', defaultValue: 'smartshuttlealishba23.azurecr.io', description: 'ACR host, for example myregistry.azurecr.io')
     string(name: 'NAMESPACE', defaultValue: 'smartshuttle', description: 'AKS namespace')
-    booleanParam(name: 'DEPLOY_TO_AZURE', defaultValue: false, description: 'Enable cloud publishing and deployment')
+    booleanParam(name: 'DEPLOY_TO_AZURE', defaultValue: true, description: 'Enable cloud publishing and deployment')
   }
   stages {
     stage('Build images') {
@@ -29,7 +29,7 @@ pipeline {
     stage('Publish reviewed main') {
      when {
     allOf {
-        branch 'main'
+        expression { return env.BRANCH_NAME ? env.BRANCH_NAME == 'main' : ['origin/main', 'main'].contains(env.GIT_BRANCH) }
         expression { return params.DEPLOY_TO_AZURE }
     }
 }
@@ -50,7 +50,7 @@ pipeline {
     stage('Deploy to Azure AKS') {
      when {
     allOf {
-        branch 'main'
+        expression { return env.BRANCH_NAME ? env.BRANCH_NAME == 'main' : ['origin/main', 'main'].contains(env.GIT_BRANCH) }
         expression { return params.DEPLOY_TO_AZURE }
     }
 }
