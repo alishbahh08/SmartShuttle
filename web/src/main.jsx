@@ -77,7 +77,7 @@ function Brand() {
         <BusFront size={24} />
       </span>
       <div>
-        <b>SmartShuttle</b>
+        <b>SmartShuttle Cloud</b>
         <small>COMSATS · ABBOTTABAD</small>
       </div>
     </div>
