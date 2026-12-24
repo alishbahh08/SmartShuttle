@@ -110,9 +110,9 @@ function SignIn({ login, register, enterDemo }) {
         <div>
           <p className="eyebrow">CAMPUS TRANSPORT</p>
           <h1>
-            Your ride
+            Hello
             <br />
-            to campus.
+            to your ride
           </h1>
           <p>
             Find your next departure, reserve a seat and check your shuttle’s
@@ -441,7 +441,7 @@ function TripCard({ trip, user, booking, change, run }) {
               <label>Current area
                 <select name="area" defaultValue={trip.currentArea || ''} required>
                   <option value="" disabled>Choose a stop</option>
-                  {trip.route.stops.map((stop,i) =>
+                  {trip.route.stops.map((stop, i) =>
                     <option key={i} value={stop.name}>{stop.name}</option>)}
                 </select>
               </label>
@@ -769,69 +769,69 @@ function Dashboard({ token, user, logout }) {
                 <label className="search">Search stops or routes
                   <span><Search size={17} /><input type="search" placeholder="e.g. Mandian" value={search} onChange={event => setSearch(event.target.value)} /></span>
                 </label>
-              <label>
-                Route
-                <select
-                  value={routeFilter}
-                  onChange={(e) => setRouteFilter(e.target.value)}
-                >
-                  <option value="">All routes</option>
-                  {data.routes.map((r) => (
-                    <option key={r._id} value={r._id}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {user.role !== 'driver' && (
-                <details className="nearby">
-                  <summary><Radio size={16} /> Find nearby</summary>
-                  <ActionForm
-                  action={async ({ lat, lng }) =>
-                    setNear(new URLSearchParams({ lat, lng }).toString())
-                  }
-                  label="Find nearby"
-                >
-                  <label>
-                    Latitude
-                    <input name="lat" type="number" step="any" min="-90" max="90" required />
-                  </label>
-                  <label>
-                    Longitude
-                    <input name="lng" type="number" step="any" min="-180" max="180" required />
-                  </label>
-                  </ActionForm>
-                </details>
-              )}
-              {near && (
-                <button onClick={() => setNear('')}>
-                  Clear location filter
-                </button>
-              )}
-            </div>
-            <div className="seat-filters" role="group" aria-label="Filter by seat availability">
-              {[['all', 'All trips'], ['open', 'Seats available'], ['full', 'Waitlist']].map(([value, label]) => (
-                <button key={value} type="button" aria-pressed={seatFilter === value} onClick={() => setSeatFilter(value)}>{label}</button>
-              ))}
-            </div>
-            {visibleTrips.length ? (
-              <div className="grid trip-grid">
-                {visibleTrips.map((trip) => (
-                  <TripCard
-                    key={trip._id}
-                    trip={trip}
-                    user={user}
-                    booking={data.reservations.find(
-                      (r) => r.tripId === trip._id && r.status !== 'cancelled',
-                    )}
-                    change={change}
-                    run={run}
-                  />
+                <label>
+                  Route
+                  <select
+                    value={routeFilter}
+                    onChange={(e) => setRouteFilter(e.target.value)}
+                  >
+                    <option value="">All routes</option>
+                    {data.routes.map((r) => (
+                      <option key={r._id} value={r._id}>
+                        {r.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {user.role !== 'driver' && (
+                  <details className="nearby">
+                    <summary><Radio size={16} /> Find nearby</summary>
+                    <ActionForm
+                      action={async ({ lat, lng }) =>
+                        setNear(new URLSearchParams({ lat, lng }).toString())
+                      }
+                      label="Find nearby"
+                    >
+                      <label>
+                        Latitude
+                        <input name="lat" type="number" step="any" min="-90" max="90" required />
+                      </label>
+                      <label>
+                        Longitude
+                        <input name="lng" type="number" step="any" min="-180" max="180" required />
+                      </label>
+                    </ActionForm>
+                  </details>
+                )}
+                {near && (
+                  <button onClick={() => setNear('')}>
+                    Clear location filter
+                  </button>
+                )}
+              </div>
+              <div className="seat-filters" role="group" aria-label="Filter by seat availability">
+                {[['all', 'All trips'], ['open', 'Seats available'], ['full', 'Waitlist']].map(([value, label]) => (
+                  <button key={value} type="button" aria-pressed={seatFilter === value} onClick={() => setSeatFilter(value)}>{label}</button>
                 ))}
               </div>
-            ) : (
-              <p className="empty">No departures match your filters.</p>
-            )}
+              {visibleTrips.length ? (
+                <div className="grid trip-grid">
+                  {visibleTrips.map((trip) => (
+                    <TripCard
+                      key={trip._id}
+                      trip={trip}
+                      user={user}
+                      booking={data.reservations.find(
+                        (r) => r.tripId === trip._id && r.status !== 'cancelled',
+                      )}
+                      change={change}
+                      run={run}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="empty">No departures match your filters.</p>
+              )}
             </section>
           </>
         )}
@@ -856,12 +856,12 @@ function Dashboard({ token, user, logout }) {
                   date(r.departure),
                   r.status,
                   r.status !== 'cancelled' &&
-                    new Date(r.departure) > new Date() && (
-                      <ActionForm
-                        action={() => change(r.tripId, 'DELETE')}
-                        label="Cancel"
-                      />
-                    ),
+                  new Date(r.departure) > new Date() && (
+                    <ActionForm
+                      action={() => change(r.tripId, 'DELETE')}
+                      label="Cancel"
+                    />
+                  ),
                 ],
               }))}
             />
